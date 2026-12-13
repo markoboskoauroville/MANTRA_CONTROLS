@@ -86,8 +86,11 @@ struct RowView: View {
                     }
                 }.frame(width: w[2], alignment: .leading)
                 HStack(spacing: 4) {
-                    Pill(title: "KEY", look: r.str("kind") == "key" ? .lit : .ghost) { s.verb(["a": "set", "id": id, "kind": "key"]) }
-                    Pill(title: "VOLUME", look: r.str("kind") == "volume" ? .lit : .ghost) { s.verb(["a": "set", "id": id, "kind": "volume"]) }
+                    if r.bool("disabled") {
+                        Text("VOLUME REMOVED \u{2014} AAM owns volume").font(Ink.mono).foregroundColor(Ink.dim)
+                    } else {
+                        Pill(title: "KEY", look: r.str("kind") == "key" ? .lit : .ghost) { s.verb(["a": "set", "id": id, "kind": "key"]) }
+                    }
                 }.frame(width: w[3], alignment: .leading)
                 Tick(on: r.bool("on")) { s.verb(["a": "set", "id": id, "on": !r.bool("on")]) }.frame(width: w[4])
                 HStack(spacing: 6) { LedTick(s: s, r: r); LedSwatch(s: s, r: r) }.frame(width: w[5])
