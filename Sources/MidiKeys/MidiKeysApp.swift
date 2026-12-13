@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-let VERSION = "v8"
+let VERSION = "v9"
 
 @main
 struct MidiKeysApp: App {
@@ -21,6 +21,7 @@ struct MidiKeysApp: App {
                 TraceBand(s: s)
             }
             .frame(minWidth: 1060, minHeight: 640)
+            .onAppear { Updater.checkAtStart() }     // asks "Do you want to update?" from v9 (update-at-start, 14.11.2026)
         }
         .windowStyle(.hiddenTitleBar)
     }

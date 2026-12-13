@@ -29,3 +29,6 @@ button with a transparent face needs a contentShape.
 ## 13.11.2026
 
 - 13.11.2026: companions are started by launching the app, never by a call into a removed engine.
+
+## 13.12.2026: the v8 asset was overwritten
+The volume removal was first pushed without raising VERSION, so the workflow uploaded new code over the v8 release (`gh release upload --clobber`) on 13.12.2026. That is not allowed (MANTRA_MANIFEST modules/versioning.md: a changed app gets a new whole number). Corrected the same day with v9, which also brings the updater (Sources/MidiKeys/Updater.swift, from kits/mac-updater). Rule for here: change the code, raise `let VERSION` in the same commit.
